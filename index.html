@@ -27,7 +27,7 @@ button{cursor:pointer;border:0;border-radius:15px;font-weight:900}
 .result.show{display:block;animation:pop .35s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 .small{font-size:10px;letter-spacing:.16em;color:#ffd0e7;font-weight:800}
-.result h2{font-size:25px;line-height:1.3;margin:10px 0}
+.result h2{font-size:27px;line-height:1.3;margin:10px 0}
 .result p{font-size:14px;color:#f6dced}
 .again{padding:11px 16px;background:#ffffff18;color:white;border:1px solid #ffffff55}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
@@ -43,90 +43,152 @@ footer{text-align:center;color:#a994b2;font-size:10px;margin:16px}
 <h1>DECIDE <span style="color:#ff9ccc">♥</span></h1>
 <div class="sub">A LITTLE SPIN. A LITTLE DATE.</div>
 </header>
+
 <section class="panel">
 <p class="intro">Dreh das Rad und lass das Schicksal entscheiden. ✨</p>
-<div class="wheel"><div class="pointer"></div><canvas id="wheel" width="1200" height="1200"></canvas></div>
+
+<div class="wheel">
+<div class="pointer"></div>
+<canvas id="wheel" width="1200" height="1200"></canvas>
+</div>
+
 <button class="spin" id="spin">❤️　RAD DREHEN</button>
+
 <div class="result" id="result" aria-live="polite">
 <div class="small">DAS SCHICKSAL HAT ENTSCHIEDEN</div>
-<h2>Eine Absage? Damit habe ich natürlich gerechnet. Fast.</h2>
+<h2>Nicht mit Ibo raus ❤️</h2>
+<p>Das Schicksal hat gesprochen.</p>
 <button class="again" id="again">Nochmal drehen</button>
 </div>
+
 <div class="chips">
-<span class="chip">Eine Absage? Damit habe ich natürlich gerechnet. Fast.</span>
-<span class="chip">Zuhause bleiben 🏠</span>
-<span class="chip">Filmabend 🎬</span>
-<span class="chip">Ein andermal 🙈</span>
-<span class="chip">Kaffee trinken ☕</span>
-<span class="chip">Überraschung ✨</span>
+<span class="chip">Mit Ibo raus 🤮</span>
+<span class="chip">Mit Ibo raus 🤮</span>
+<span class="chip">Mit Ibo raus 🤮</span>
+<span class="chip">Mit Ibo raus 🤮</span>
+<span class="chip">Mit Ibo raus 🤮</span>
+<span class="chip">Nicht mit Ibo raus ❤️</span>
 </div>
-<p class="note">Kleiner Scherz: Das Rad hat eindeutig einen Favoriten. Die echte Entscheidung bleibt natürlich bei dir. 💗</p>
+
+<p class="note">Manchmal entscheidet das Schicksal anders als erwartet. 💗</p>
 </section>
 <footer>MADE WITH A LITTLE COURAGE</footer>
 </main>
+
 <script>
 (()=>{
-const c=document.getElementById('wheel'),x=c.getContext('2d'),
-labels=[
-'Eine Absage? Damit habe ich natürlich gerechnet. Fast.',
-'Zuhause bleiben 🏠',
-'Filmabend 🎬',
-'Ein andermal 🙈',
-'Kaffee trinken ☕',
-'Überraschung ✨'
-],
-colors=['#f58fc4','#9d83c9','#f4b4d2','#77649f','#e99abf','#b99bdf'],
-step=2*Math.PI/6;
+const c=document.getElementById('wheel');
+const x=c.getContext('2d');
+
+const labels=[
+'Mit Ibo raus 🤮',
+'Mit Ibo raus 🤮',
+'Mit Ibo raus 🤮',
+'Mit Ibo raus 🤮',
+'Mit Ibo raus 🤮',
+'Nicht mit Ibo raus ❤️'
+];
+
+const colors=[
+'#f58fc4','#9d83c9','#f4b4d2',
+'#77649f','#e99abf','#b99bdf'
+];
+
+const step=2*Math.PI/6;
 let angle=0,busy=false;
 
 function draw(){
 x.clearRect(0,0,1200,1200);
-x.save();x.translate(600,600);x.rotate(angle);
+x.save();
+x.translate(600,600);
+x.rotate(angle);
+
 labels.forEach((s,i)=>{
 let a=-Math.PI/2+i*step;
-x.beginPath();x.moveTo(0,0);x.arc(0,0,560,a,a+step);x.closePath();
-x.fillStyle=colors[i];x.fill();x.strokeStyle='#fff';x.lineWidth=8;x.stroke();
-x.save();x.rotate(a+step/2);x.textAlign='right';x.textBaseline='middle';
+
+x.beginPath();
+x.moveTo(0,0);
+x.arc(0,0,560,a,a+step);
+x.closePath();
+x.fillStyle=colors[i];
+x.fill();
+x.strokeStyle='#fff';
+x.lineWidth=8;
+x.stroke();
+
+x.save();
+x.rotate(a+step/2);
+x.textAlign='right';
+x.textBaseline='middle';
 x.fillStyle='#2d1830';
-if(i===0){
-x.font='bold 31px sans-serif';
-const lines=['Eine Absage?','Damit habe ich','natürlich gerechnet.','Fast.'];
-lines.forEach((line,j)=>x.fillText(line,510,(j-1.5)*39,440));
-}else{
-x.font='bold 39px sans-serif';
+x.font='bold 36px sans-serif';
 x.fillText(s,510,0,440);
-}
 x.restore();
 });
-x.beginPath();x.arc(0,0,90,0,Math.PI*2);x.fillStyle='#fff4fa';x.fill();
-x.fillStyle='#8c4776';x.font='bold 54px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('♥',0,2);
+
+x.beginPath();
+x.arc(0,0,90,0,Math.PI*2);
+x.fillStyle='#fff4fa';
+x.fill();
+x.fillStyle='#8c4776';
+x.font='bold 54px sans-serif';
+x.textAlign='center';
+x.textBaseline='middle';
+x.fillText('♥',0,2);
 x.restore();
 }
 
 function spin(){
 if(busy)return;
+
 busy=true;
-let b=document.getElementById('spin');b.disabled=true;
+const b=document.getElementById('spin');
+b.disabled=true;
+
 document.getElementById('result').classList.remove('show');
-let start=angle,turns=7*2*Math.PI,target=-step/2;
-let end=start+turns+((target-(start+turns)%(2*Math.PI)+2*Math.PI)%(2*Math.PI));
-let t0=performance.now(),dur=4200;
+
+const start=angle;
+const turns=7*2*Math.PI;
+
+// Das sechste Feld ist die Herz-Option.
+// Sein Mittelpunkt wird exakt unter den oberen Zeiger gedreht.
+const target=step/2;
+
+const end=start+turns+
+((target-(start+turns)%(2*Math.PI)+2*Math.PI)%(2*Math.PI));
+
+const t0=performance.now();
+const dur=4200;
+
 function frame(now){
-let t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,4);
-angle=start+(end-start)*e;draw();
-if(t<1)requestAnimationFrame(frame);
-else{
-busy=false;b.disabled=false;
+const t=Math.min(1,(now-t0)/dur);
+const e=1-Math.pow(1-t,4);
+
+angle=start+(end-start)*e;
+draw();
+
+if(t<1){
+requestAnimationFrame(frame);
+}else{
+busy=false;
+b.disabled=false;
 document.getElementById('result').classList.add('show');
 }
 }
+
 requestAnimationFrame(frame);
 }
+
 document.getElementById('spin').onclick=spin;
 document.getElementById('again').onclick=spin;
+
 draw();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))
-addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+if('serviceWorker'in navigator && location.protocol.startsWith('http')){
+addEventListener('load',()=>{
+navigator.serviceWorker.register('./sw.js').catch(()=>{});
+});
+}
 })();
 </script>
 </body>
