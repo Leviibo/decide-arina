@@ -9,6 +9,12 @@
 <script>
 (()=>{const c=document.getElementById('wheel'),x=c.getContext('2d'),labels=['Mit Ibo raus ❤️','Zuhause bleiben 🏠','Filmabend 🎬','Ein andermal 🙈','Kaffee trinken ☕','Überraschung ✨'],colors=['#f58fc4','#9d83c9','#f4b4d2','#77649f','#e99abf','#b99bdf'],step=2*Math.PI/6;let angle=0,busy=false;
 function draw(){x.clearRect(0,0,900,900);x.save();x.translate(450,450);x.rotate(angle);labels.forEach((s,i)=>{let a=-Math.PI/2+i*step;x.beginPath();x.moveTo(0,0);x.arc(0,0,420,a,a+step);x.closePath();x.fillStyle=colors[i];x.fill();x.strokeStyle='#fff';x.lineWidth=7;x.stroke();x.save();x.rotate(a+step/2);x.textAlign='right';x.textBaseline='middle';x.fillStyle='#2d1830';x.font='bold 34px sans-serif';x.fillText(s,385,0,330);x.restore()});x.beginPath();x.arc(0,0,75,0,Math.PI*2);x.fillStyle='#fff4fa';x.fill();x.fillStyle='#8c4776';x.font='bold 44px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('♥',0,2);x.restore()}
-function spin(){if(busy)return;busy=true;let b=document.getElementById('spin');b.disabled=true;document.getElementById('result').classList.remove('show');let start=angle,turns=7*2*Math.PI,target=-Math.PI/2-step/2,end=start+turns+((target-(start+turns)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)),t0=performance.now(),dur=4200;function frame(now){let t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,4);angle=start+(end-start)*e;draw();if(t<1)requestAnimationFrame(frame);else{busy=false;b.disabled=false;document.getElementById('result').classList.add('show')}}requestAnimationFrame(frame)}
+function spin(){if(busy)return;busy=true;let b=document.getElementById('spin');b.disabled=true;document.getElementById('result').classList.remove('show');let start=angle,turns=7*2*Math.PI;
+ // The first slice is "Mit Ibo raus". Its centre is -PI/2 + step/2.
+ // Rotate by -step/2 so that centre finishes exactly under the top pointer (-PI/2).
+ let target=-step/2;
+ let end=start+turns+((target-(start+turns)%(2*Math.PI)+2*Math.PI)%(2*Math.PI));
+ let t0=performance.now(),dur=4200;
+ function frame(now){let t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,4);angle=start+(end-start)*e;draw();if(t<1)requestAnimationFrame(frame);else{busy=false;b.disabled=false;document.getElementById('result').classList.add('show')}}requestAnimationFrame(frame)}
 document.getElementById('spin').onclick=spin;document.getElementById('again').onclick=spin;draw();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))})();
 </script></body></html>
